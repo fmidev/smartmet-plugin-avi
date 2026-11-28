@@ -845,7 +845,7 @@ void Query::parseMaxDistance(const SmartMet::Spine::HTTP::Request &theRequest)
     std::string maxdistance =
         SmartMet::Spine::required_string(theRequest.getParameter("maxdistance"), errMsg);
     // If plain number is given it is kilometers
-    if (std::isdigit(maxdistance.back()))
+    if (!maxdistance.empty() && std::isdigit(static_cast<unsigned char>(maxdistance.back())))
       maxdistance.append("km");
 
     itsQueryOptions.itsLocationOptions.itsMaxDistance =
