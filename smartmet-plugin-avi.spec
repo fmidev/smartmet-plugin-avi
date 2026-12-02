@@ -2,7 +2,7 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet aviation message plugin
 Name: %{SPECNAME}
-Version: 26.11.13
+Version: 26.12.2
 Release: 1%{?dist}.fmi
 License: FMI
 Group: SmartMet/Plugins
@@ -23,18 +23,18 @@ BuildRequires: rpm-build
 BuildRequires: gcc-c++
 BuildRequires: make
 BuildRequires: %{smartmet_boost}-devel
-BuildRequires: smartmet-library-spine-devel >= 26.11.11
-BuildRequires: smartmet-library-timeseries-devel >= 26.11.4
-BuildRequires: smartmet-library-macgyver-devel >= 26.11.3
-BuildRequires: smartmet-library-timeseries-devel >= 26.11.4
+BuildRequires: smartmet-library-spine-devel >= 26.12.2
+BuildRequires: smartmet-library-timeseries-devel >= 26.12.2
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.2
+BuildRequires: smartmet-library-timeseries-devel >= 26.12.2
 BuildRequires: smartmet-engine-avi-devel >= 26.10.16
 BuildRequires: smartmet-engine-authentication-devel >= 26.10.16
 BuildRequires: bzip2-devel
 BuildRequires: zlib-devel
 Requires: libconfig17
-Requires: smartmet-library-macgyver >= 26.11.3
-Requires: smartmet-library-timeseries >= 26.11.4
-Requires: smartmet-library-spine >= 26.11.11
+Requires: smartmet-library-macgyver >= 26.12.2
+Requires: smartmet-library-timeseries >= 26.12.2
+Requires: smartmet-library-spine >= 26.12.2
 Requires: smartmet-engine-avi >= 26.10.17
 Requires: smartmet-engine-authentication >= 26.10.16
 
@@ -91,6 +91,11 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(0664,root,root,0775)
 
 %changelog
+* Wed Dec  2 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.2-1.fmi
+- An empty maxdistance is checked before reading its last character
+- Expected message creation times updated for the exact parsing of fractions of a second
+  in smartmet-library-macgyver 26.12.2
+
 * Fri Nov 13 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.11.13-1.fmi
 - Include cleanup: files include what they use, unnecessary includes removed. No functional changes
 
