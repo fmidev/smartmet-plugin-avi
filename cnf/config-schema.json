@@ -1,0 +1,44 @@
+{
+  "schema": "smartmet-config-schema/1",
+  "module": "plugins.avi",
+  "package": "smartmet-plugin-avi",
+  "format": "libconfig",
+  "doc": "AVI plugin: aviation weather messages (METAR, TAF, SIGMET...) from the AVI engine, with optional per apikey group query limits.",
+  "root": {
+    "type": "group",
+    "settings": {
+      "message": {
+        "type": "group",
+        "doc": "Default message query limits.",
+        "settings": {
+          "maxstations": { "type": "int", "defaultDoc": "the engine's limit", "doc": "Most stations in a message query; negative: the engine's limit, 0: unlimited." },
+          "maxrows": { "type": "int", "defaultDoc": "the engine's limit", "doc": "Most messages fetched; negative: the engine's limit, 0: unlimited." },
+          "maxrangedays": { "type": "int", "default": 31, "unit": "days", "doc": "Longest query time range; negative: 31, 0: unlimited." }
+        }
+      },
+      "multiplelocationoptions": { "type": "bool", "default": false, "doc": "Allow several location options in one request." },
+      "apikey": {
+        "type": "group",
+        "doc": "Query limits by apikey group (tokens of service 'avi' in the authentication engine).",
+        "settings": {
+          "disabled": { "type": "bool", "default": false, "doc": "Ignore the groups and use the default limits for everyone." },
+          "groups": {
+            "type": "list",
+            "doc": "Groups checked in alphabetical name order; the first one the apikey belongs to applies. Missing limits come from the defaults.",
+            "items": {
+              "type": "group",
+              "additional": "error",
+              "settings": {
+                "name": { "type": "string", "mandatory": true, "doc": "Group name (authentication token value); must be unique." },
+                "maxstations": { "type": "int" },
+                "maxrows": { "type": "int" },
+                "maxrangedays": { "type": "int", "unit": "days", "doc": "Negative means 31." },
+                "multiplelocationoptions": { "type": "bool" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
