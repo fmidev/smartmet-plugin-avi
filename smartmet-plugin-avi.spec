@@ -4,7 +4,7 @@ Summary: SmartMet aviation message plugin
 Name: %{SPECNAME}
 Version: 26.12.11
 Release: 1%{?dist}.fmi
-License: FMI
+License: MIT
 Group: SmartMet/Plugins
 URL: https://github.com/fmidev/smartmet-plugin-avi
 Source0: %{name}.tar.gz
