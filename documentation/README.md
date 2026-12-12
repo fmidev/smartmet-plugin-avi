@@ -128,7 +128,7 @@ bbox=24,60,25,61&bbox=25,61,26,62&...
 
 Well Known Text is a standard representation for location recognised by PostGIS.
 
-Only POINT, LINESTRING and POLYGON wkts are allowed. Single LINESTRING is taken as a route for which messages are returned in the order of route segments and station's distance from the first near enough route segment's starting point. Station search with wkt will be done with given maxdistance (see Distance Limit).
+Only POINT, LINESTRING and POLYGON wkts are allowed. Single LINESTRING is taken as a route for which messages are returned in the order of route segments and station's distance from the first near enough route segment's starting point. Station search with wkt will be done with given maxdistance (see Distance Limit). A route may have at most 1000 points by default (AVI engine setting `message.maxroutepoints`).
 
 ```
 WKT=POLYGON ((30 10, 40 40, 20 40, 10 20, 30 10))&
