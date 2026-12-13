@@ -264,12 +264,15 @@ void Plugin::requestHandler(Reactor & /* theReactor */,
       }
       else
       {
-        theResponse.setStatus(HTTP::Status::bad_request);
+        theResponse.setStatus(exception.isServiceUnavailable() ? HTTP::Status::service_unavailable
+                                                               : HTTP::Status::bad_request);
       }
 
       // Adding the first exception information into the response header
 
-      std::string firstMessage = exception.what();
+      // The details of an unavailable service, such as database addresses, stay in the log
+      std::string firstMessage =
+          (exception.isServiceUnavailable() ? "Service temporarily unavailable" : exception.what());
       boost::algorithm::replace_all(firstMessage, "\n", " ");
       firstMessage = firstMessage.substr(0, 300);
       theResponse.setHeader("X-Avi-Error", firstMessage);
