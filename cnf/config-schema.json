@@ -11,8 +11,8 @@
         "type": "group",
         "doc": "Default message query limits.",
         "settings": {
-          "maxstations": { "type": "int", "defaultDoc": "the engine's limit", "doc": "Most stations in a message query; negative: the engine's limit, 0: unlimited." },
-          "maxrows": { "type": "int", "defaultDoc": "the engine's limit", "doc": "Most messages fetched; negative: the engine's limit, 0: unlimited." },
+          "maxstations": { "type": "int", "defaultDoc": "the engine's limit", "doc": "Most stations in a message query; negative: the engine's limit, 0 or over 50000: the engine's ceiling of 50000." },
+          "maxrows": { "type": "int", "defaultDoc": "the engine's limit", "doc": "Most messages fetched; negative: the engine's limit, 0 or over 100000: the engine's ceiling of 100000." },
           "maxrangedays": { "type": "int", "default": 31, "unit": "days", "doc": "Longest query time range; negative: 31, 0: unlimited." }
         }
       },

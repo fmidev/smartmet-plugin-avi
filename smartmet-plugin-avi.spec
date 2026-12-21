@@ -2,7 +2,7 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet aviation message plugin
 Name: %{SPECNAME}
-Version: 26.12.11
+Version: 26.12.21
 Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
@@ -35,7 +35,7 @@ Requires: libconfig17
 Requires: smartmet-library-macgyver >= 26.12.2
 Requires: smartmet-library-timeseries >= 26.12.2
 Requires: smartmet-library-spine >= 26.12.2
-Requires: smartmet-engine-avi >= 26.10.17
+Requires: smartmet-engine-avi >= 26.12.21
 Requires: smartmet-engine-authentication >= 26.10.16
 
 #TestRequires: smartmet-utils-devel
@@ -93,6 +93,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/config-schema/plugins.avi.json
 
 %changelog
+* Mon Dec 21 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.21-1.fmi
+- Documented that maxstations and maxrows of 0 now mean the built-in ceilings of smartmet-engine-avi 26.12.21 (50000 stations, 100000 rows) instead of no limit
+
 * Fri Dec 11 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.11-1.fmi
 - Removed redundant destructor declarations
 

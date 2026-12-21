@@ -341,8 +341,8 @@ The plugin configuration file sets the default limits of the queries:
 ```
 message:
 {
-	maxstations  = 0;    # max stations of a message query; missing or < 0: the engine decides, 0: unlimited
-	maxrows      = 0;    # max rows of a message query; missing or < 0: the engine decides, 0: unlimited
+	maxstations  = 0;    # max stations of a message query; missing or < 0: the engine decides, 0 or over 50000: 50000
+	maxrows      = 0;    # max rows of a message query; missing or < 0: the engine decides, 0 or over 100000: 100000
 	maxrangedays = 31;   # max time range in days; missing or < 0: 31, 0: unlimited
 };
 

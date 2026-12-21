@@ -50,11 +50,13 @@ Config::Config(const string &theConfigFileName) : ConfigBase(theConfigFileName)
     // Default query limitations applied when apikey groups are disabled or request apikey
     // is not available or it's unknown (has no group membership).
     //
-    // Max # of stations allowed in message query; if missing or < 0, engine rules; if 0, unlimited
+    // Max # of stations allowed in message query; if missing or < 0, engine rules; if 0, the
+    // engine's built-in ceiling
 
     int maxMessageStations = optional_limit(theConfig, "message.maxstations");
 
-    // Max # of rows fetched by message query; if missing or < 0, engine rules; if 0, unlimited
+    // Max # of rows fetched by message query; if missing or < 0, engine rules; if 0, the engine's
+    // built-in ceiling
 
     int maxMessages = optional_limit(theConfig, "message.maxrows");
 
