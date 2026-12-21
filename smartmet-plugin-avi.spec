@@ -3,7 +3,7 @@
 Summary: SmartMet aviation message plugin
 Name: %{SPECNAME}
 Version: 26.12.21
-Release: 1%{?dist}.fmi
+Release: 2%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
 URL: https://github.com/fmidev/smartmet-plugin-avi
@@ -25,14 +25,14 @@ BuildRequires: make
 BuildRequires: %{smartmet_boost}-devel
 BuildRequires: smartmet-library-spine-devel >= 26.12.2
 BuildRequires: smartmet-library-timeseries-devel >= 26.12.2
-BuildRequires: smartmet-library-macgyver-devel >= 26.12.2
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.21
 BuildRequires: smartmet-library-timeseries-devel >= 26.12.2
 BuildRequires: smartmet-engine-avi-devel >= 26.10.16
 BuildRequires: smartmet-engine-authentication-devel >= 26.10.16
 BuildRequires: bzip2-devel
 BuildRequires: zlib-devel
 Requires: libconfig17
-Requires: smartmet-library-macgyver >= 26.12.2
+Requires: smartmet-library-macgyver >= 26.12.21
 Requires: smartmet-library-timeseries >= 26.12.2
 Requires: smartmet-library-spine >= 26.12.2
 Requires: smartmet-engine-avi >= 26.12.21
@@ -93,6 +93,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/config-schema/plugins.avi.json
 
 %changelog
+* Mon Dec 21 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.21-2.fmi
+- Answer with 503 Service Unavailable instead of 400 Bad Request when a database or another service the request depends on is unavailable, with a generic message instead of the connection error
+
 * Mon Dec 21 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.21-1.fmi
 - Documented that maxstations and maxrows of 0 now mean the built-in ceilings of smartmet-engine-avi 26.12.21 (50000 stations, 100000 rows) instead of no limit
 
