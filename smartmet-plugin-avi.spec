@@ -2,8 +2,8 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet aviation message plugin
 Name: %{SPECNAME}
-Version: 26.12.21
-Release: 2%{?dist}.fmi
+Version: 26.12.30
+Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
 URL: https://github.com/fmidev/smartmet-plugin-avi
@@ -35,7 +35,7 @@ Requires: libconfig17
 Requires: smartmet-library-macgyver >= 26.12.21
 Requires: smartmet-library-timeseries >= 26.12.2
 Requires: smartmet-library-spine >= 26.12.2
-Requires: smartmet-engine-avi >= 26.12.21
+Requires: smartmet-engine-avi >= 26.12.30
 Requires: smartmet-engine-authentication >= 26.10.16
 
 #TestRequires: smartmet-utils-devel
@@ -93,6 +93,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/config-schema/plugins.avi.json
 
 %changelog
+* Wed Dec 30 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.30-1.fmi
+- Configuration schema: the ceilings of maxstations and maxrows can be raised in the configuration of the engine
+
 * Mon Dec 21 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.21-2.fmi
 - Answer with 503 Service Unavailable instead of 400 Bad Request when a database or another service the request depends on is unavailable, with a generic message instead of the connection error
 
